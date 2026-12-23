@@ -53,8 +53,6 @@ async function loadModules() {
             soundcloudMod,
             facebookMod,
             kwaiMod,
-            logos,
-            edits,
             canvas
         ] = await Promise.all([
             import('./downloads/youtube.js'),
@@ -69,8 +67,6 @@ async function loadModules() {
             import('./downloads/soundcloud.js'),
             import('./downloads/facebook.js'),
             import('./downloads/kwai.js'),
-            import('./logos/index.js'),
-            import('./edits/index.js'),
             import('./downloads/canvas.js'),
         ]);
 
@@ -122,8 +118,6 @@ async function loadModules() {
         }
 
 
-        modules.logos = logos.default ?? logos;
-        modules.edits = edits.default ?? edits;
         modules.canvas = canvas.default ?? canvas;
         // Enhanced null checking and error handling for all modules
         if (modules.youtube) {

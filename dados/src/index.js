@@ -553,9 +553,6 @@ const {
   kwai,
   sendSticker,
   styleText,
-  logos,
-  edits,
-  Logos2,
   emojiMix,
   upload,
   tictactoe,
@@ -1534,8 +1531,6 @@ async function NazuninhaBotExec(nazu, info, store, messagesCache, rentalExpirati
     menuSticker,
     menuIa,
     menuAlterador,
-    menuLogos,
-    menuedits,
     menuTopCmd,
     menuRPG,
     menuVIP,
@@ -20819,16 +20814,6 @@ ${prefix}neonsnake
         }
         break;
 
-      case 'menulogo':
-      case 'menulogos':
-        try {
-          await sendMenuWithMedia('logotipos', menuLogos);
-        } catch (error) {
-          console.error('Erro ao enviar menu de Logos:', error);
-          await reply("❌ Ocorreu um erro ao carregar o menu de Logos");
-        }
-        break;
-
       case 'nazuna':
         try {
           const lerMaisPrefix = getMenuLerMaisText();
@@ -20876,18 +20861,6 @@ ${lerMaisPrefix}
           reply("❌ Ocorreu um erro ao carregar o menu Nazuna");
         }
         break;
-
-      case 'edits':
-      case 'menuedits':
-        try {
-          await sendMenuWithMedia('menuedits', menuedits);
-        } catch (error) {
-          console.error('Erro ao enviar menu de Logos:', error);
-          await reply("❌ Ocorreu um erro ao carregar o menu de Logos");
-        }
-        break;
-
-
 
       case 'menubn':
       case 'menubrincadeira':
@@ -23951,168 +23924,6 @@ ${prefix}togglecmdvip premium_ia off`);
           reply("❌ Ocorreu um erro ao remover a indicação.");
         }
         break;
-
-      //COMANDOS DE LOGOS
-      case 'amongus':
-      case 'royal':
-      case 'mascotemetal':
-      case 'firework':
-      case 'summerbeach':
-      case 'cloudsky':
-      case 'techstyle':
-      case 'watercolor':
-      case 'ligatures':
-      case 'graffitistyle':
-      case 'frozen':
-      case 'colorful':
-      case 'balloon':
-      case 'multicolor':
-      case 'metal':
-      case 'doubleexposure':
-      case 'mascoteneon':
-      case 'eraser':
-      case 'america':
-      case 'snow':
-      case 'sunset':
-      case 'halloween':
-      case 'blood':
-      case 'hallobat':
-      case 'cemiterio':
-      case 'ffavatar':
-      case 'vintage3d':
-      case 'hollywood':
-      case 'glitch':
-      case 'galaxy':
-      case 'glossy':
-      case 'dragonfire':
-      case 'pubgavatar':
-      case 'comics':
-        try {
-          if (!q) return reply(`❌ Cadê o texto?\nExemplo: .${command} Olá Mundo`);
-
-          await reply(`⏳ Gerando logotipo... aguarde! ☀️`);
-
-          const resultado = await logos.gerarLogo({ query: q, type: command });
-
-          if (!resultado || typeof resultado === 'string') {
-            return reply(resultado || '❌ Erro desconhecido');
-          }
-
-          if (!resultado.ok) {
-            return reply(`${resultado.msg}`);
-          }
-
-          if (!resultado.buffer) {
-            return reply('❌ Não foi possível gerar o logotipo');
-          }
-
-          await nazu.sendMessage(from, {
-            image: resultado.buffer,
-            caption: `✅ Logotipo gerado com sucesso!`
-          }, { quoted: info });
-
-        } catch (e) {
-          console.error(`Erro no comando ${command}:`, e);
-          await reply("❌ Ocorreu um erro interno. Tente novamente em alguns minutos.");
-        }
-        break;
-      case 'pornhub':
-      case 'avengers':
-      case 'deadpool':
-      case 'avengers':
-      case 'marvel':
-
-        try {
-          const [texto1, texto2] = q.split('/').map(i => i.trim());
-          if (!texto1 || !texto2) {
-            return reply(`❌ Cadê os textos?\nExemplo: ${prefix + command} Nazuna/Bot`);
-          }
-
-          await reply(`⏳ Gerando logotipo... aguarde! ☀️`);
-
-          const resultado = await logos.gerarLogo2({
-            query: texto1,
-            query2: texto2,
-            type: command
-          });
-
-          if (!resultado || typeof resultado === 'string') {
-            return reply(resultado || '❌ Erro desconhecido');
-          }
-
-          if (!resultado.ok) {
-            return reply(`${resultado.msg}`);
-          }
-
-          if (!resultado.buffer) {
-            return reply('❌ Não foi possível gerar o logotipo');
-          }
-
-          await nazu.sendMessage(from, {
-            image: resultado.buffer,
-            caption: `✅ Logotipo gerado com sucesso!`
-          }, { quoted: info });
-
-        } catch (e) {
-          console.error(`Erro no comando ${command}:`, e);
-          await reply("❌ Ocorreu um erro interno. Tente novamente em alguns minutos.");
-        }
-        break;
-      //comandos de edits
-
-
-      case 'wojakreaction':
-      case 'blackwhite':
-      case 'jornal':
-      case 'cinema':
-      case 'desfoque':
-      case 'camera':
-        try {
-          if (!isQuotedImage) return reply('❌ Marque uma imagem.');
-
-          var foto1 = isQuotedImage ? info.message.extendedTextMessage.contextInfo.quotedMessage.imageMessage : {};
-
-          await reply('⏳ Enviando imagem e gerando edição... ☀️');
-          let media = await getFileBuffer(foto1, "image");
-
-          if (!media) {
-            return reply('❌ Falha ao obter a mídia.');
-          }
-          let linkz = await upload(media);
-
-          if (!linkz) {
-            return reply('❌ Falha ao fazer upload da imagem.');
-          }
-
-          const resultado = await edits.geraredit({
-            query: linkz,
-            type: command
-          });
-
-          if (!resultado) {
-            return reply('❌ Erro desconhecido.');
-          }
-
-          if (!resultado.ok) {
-            return reply(resultado.msg);
-          }
-
-          if (!resultado.buffer) {
-            return reply('❌ Não foi possível gerar o logotipo.');
-          }
-
-          await nazu.sendMessage(from, {
-            image: resultado.buffer,
-            caption: '✅ Edição aplicada com sucesso!'
-          }, { quoted: info });
-
-        } catch (e) {
-          console.error(`Erro no comando ${command}:`, e);
-          await reply('❌ Ocorreu um erro interno. Tente novamente em alguns minutos.');
-        }
-        break;
-
-
 
       //COMANDOS GERAIS
       case 'rvisu':
